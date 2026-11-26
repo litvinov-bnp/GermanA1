@@ -73,14 +73,38 @@ function renderSetup() {
   // темы
   const topicsBox = $("topics");
   topicsBox.replaceChildren();
-  for (const t of getTopics()) {
-    const { label, input } = makeOption(
-      "checkbox", "topic", t.name, `${t.name} (${t.count})`,
-      settings.topics.includes(t.name), false
-    );
+  const sum = summarizeStats(loadStats(), words);
+  const rows = getTopics().map((t, i) => {
+    const st = sum.byTopic.get(t.name) || { right: 0, wrong: 0, touched: 0 };
+    return { t, i, st, total: st.right + st.wrong };
+  });
+  // сначала темы с ответами: лучшие проценты сверху, худшие внизу; темы без ответов в конце
+  rows.sort((a, b) => {
+    if ((a.total > 0) !== (b.total > 0)) return a.total > 0 ? -1 : 1;
+    if (a.total === 0) return a.i - b.i;
+    return percent(b.st.right, b.total) - percent(a.st.right, a.total) || b.total - a.total;
+  });
+  for (const { t, st, total } of rows) {
+    const label = document.createElement("label");
+    label.className = "option topic";
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.name = "topic";
+    input.value = t.name;
+    input.checked = settings.topics.includes(t.name);
+    const name = document.createElement("span");
+    name.className = "t-name";
+    name.textContent = `${t.name} (${st.touched} из ${t.count})`;
+    const stat = document.createElement("span");
+    stat.className = "t-stat";
+    stat.textContent = total === 0 ? "— из 0" : `${percent(st.right, total)}% из ${total}`;
+    label.append(input, name, stat);
     input.addEventListener("change", onSetupChange);
     topicsBox.append(label);
   }
+  $("topics-summary").textContent = sum.total === 0
+    ? `Изучено 0 из ${words.length}, правильно — из 0`
+    : `Изучено ${sum.touched} из ${words.length}, правильно ${percent(sum.right, sum.total)}% из ${sum.total}`;
 
   // количество слов
   const countBox = $("count-options");

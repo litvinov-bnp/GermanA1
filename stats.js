@@ -6,7 +6,7 @@ const HARD_MIN_ERROR_RATE = 0.4; // доля ошибок, начиная с к�
 
 function summarizeStats(stats, words) {
   const byId = new Map(words.map(w => [w.id, w]));
-  const byTopic = new Map();   // тема -> { right, wrong }
+  const byTopic = new Map();   // тема -> { right, wrong, touched }
   const byType = {};           // тип вопроса -> { right, wrong }
   const hard = [];
   let right = 0, wrong = 0, touched = 0;
@@ -28,7 +28,8 @@ function summarizeStats(stats, words) {
     right += wRight;
     wrong += wWrong;
 
-    const t = byTopic.get(word.topic) || { right: 0, wrong: 0 };
+    const t = byTopic.get(word.topic) || { right: 0, wrong: 0, touched: 0 };
+    t.touched += 1;
     t.right += wRight;
     t.wrong += wWrong;
     byTopic.set(word.topic, t);

@@ -99,7 +99,7 @@ function speakLater(text, delay = 400, rate = 0.9) {
 
 // Озвучить список по очереди с паузой gap (мс) после каждого.
 // onStart(i) вызывается перед i-м элементом, onDone() после последнего.
-function speakQueue(texts, { startDelay = 500, gap = 1200, onStart, onDone } = {}) {
+function speakQueue(texts, { startDelay = 500, gap = 1800, onStart, onDone } = {}) {
   if (!germanVoice) return;
   cancelSpeech();
   const token = speechToken;

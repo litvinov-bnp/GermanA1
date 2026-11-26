@@ -144,6 +144,31 @@ legend {
   font-weight: bold;
 }
 
+.topics-summary {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  color: #444;
+  text-align: left;
+}
+
+.option.topic {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.option.topic .t-name {
+  flex: 1;
+  text-align: left;
+}
+
+.option.topic .t-stat {
+  white-space: nowrap;
+  text-align: right;
+  margin-left: auto;
+  color: #555;
+}
+
 .option.disabled {
   color: #999;
 }
